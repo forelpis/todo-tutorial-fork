@@ -393,3 +393,23 @@ describe("Todo 카테고리별 필터", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
   });
 });
+
+describe("TodoList 진행 현황", () => {
+  it("할 일이 있으면 완료 개수와 완료율을 표시한다", async () => {
+    const user = userEvent.setup();
+    render(<TodoList />);
+    await addTodo(user, "첫째");
+    await addTodo(user, "둘째");
+
+    expect(screen.getByText("2개 중 0개 완료")).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole("checkbox")[0]);
+
+    expect(screen.getByText("2개 중 1개 완료")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "완료율" })).toHaveAttribute(
+      "aria-valuenow",
+      "50"
+    );
+  });
+});
+

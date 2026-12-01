@@ -191,3 +191,31 @@ describe("TodoItem 편집 - IME 조합 중 Enter", () => {
     expect(onEdit).toHaveBeenCalledExactlyOnceWith("1", "수정완료");
   });
 });
+
+describe("TodoItem 마감일 표시", () => {
+  it("기한이 지난 미완료 할 일은 '기한 지남'을 알린다", () => {
+    render(
+      <TodoItem
+        todo={makeTodo({ dueDate: "2000-01-01" })}
+        onToggle={vi.fn()}
+        onDelete={vi.fn()}
+        onEdit={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText("(기한 지남)")).toBeInTheDocument();
+  });
+
+  it("완료된 할 일은 기한이 지나도 '기한 지남'을 표시하지 않는다", () => {
+    render(
+      <TodoItem
+        todo={makeTodo({ dueDate: "2000-01-01", completed: true })}
+        onToggle={vi.fn()}
+        onDelete={vi.fn()}
+        onEdit={vi.fn()}
+      />
+    );
+
+    expect(screen.queryByText("(기한 지남)")).not.toBeInTheDocument();
+  });
+});
