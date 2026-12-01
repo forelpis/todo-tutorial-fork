@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { TodoList } from "@/components/todo-list"
 import { AuroraText } from "@/components/ui/aurora-text"
 
@@ -16,6 +18,12 @@ export default function Page() {
           <p className="font-mono text-xs text-muted-foreground">
             (Press <kbd>d</kbd> to toggle dark mode)
           </p>
+          <Link
+            href="/guide"
+            className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          >
+            사용법 보기
+          </Link>
         </div>
         <TodoList />
       </div>
